@@ -70,15 +70,15 @@ WDI_Airflow/
 
 | Файл | Призначення та реалізація |
 |---|---|
-| `wdi/__init__.py` | Ініціалізаційний файл Python-пакета `wdi`. |
-| `wdi/config.py` | Шляхи до даних, країни, групи, коди індикаторів та часовий діапазон. |
-| `wdi/client.py` | REST API-клієнт: HTTP-запити через `requests.Session`, пагінація, повторні спроби, нормалізація JSON. |
-| `wdi/pipeline.py` | Отримання, інтеграція, перевірка та публікація даних. |
-| `dags/wdi_etl.py` | Визначення DAG засобами TaskFlow API Airflow 3: декоратори `@dag`, `@task`, розклад та залежності. |
+| `metals/__init__.py` | Ініціалізаційний файл Python-пакета `wdi`. |
+| `metals/config.py` | Шляхи до даних, країни, групи, коди індикаторів та часовий діапазон. |
+| `metals/client.py` | REST API-клієнт: HTTP-запити через `requests.Session`, пагінація, повторні спроби, нормалізація JSON. |
+| `metals/pipeline.py` | Отримання, інтеграція, перевірка та публікація даних. |
+| `dags/metals_price.py` | Визначення DAG засобами TaskFlow API Airflow 3: декоратори `@dag`, `@task`, розклад та залежності. |
 | `dashboard.py` | Інтерфейс Streamlit, читання SQLite, фільтрація Pandas, графіки Plotly та експорт CSV. |
 | `tests/test_pipeline.py` | Модульні тести Pytest для `build_panel()`. |
 
-### API-клієнт (`wdi/client.py`)
+### API-клієнт (`metals/client.py`)
 
 | Функція | Призначення |
 |---|---|
@@ -89,7 +89,7 @@ WDI_Airflow/
 
 HTTP-клієнт передбачає до трьох повторних спроб для тимчасових помилок, зокрема HTTP 429, 500, 502, 503, 504.
 
-### ETL (`wdi/pipeline.py`)
+### ETL (`metals/pipeline.py`)
 
 | Функція | Призначення |
 |---|---|
@@ -102,7 +102,7 @@ HTTP-клієнт передбачає до трьох повторних спр
 
 Для формування панелі використовуються `MultiIndex.from_product()`, `reindex()`, `unstack()` і `merge()`. Пропуски зберігаються як `NaN` у Pandas та `NULL` у SQLite. Публікація здійснюється через тимчасовий файл `publish.sqlite3` та його атомарну заміну в межах локальної файлової системи.
 
-### DAG (`dags/wdi_etl.py`)
+### DAG (`dags/metals_price.py`)
 
 ```text
 extract_data → transform_data → validate_data → load_data
